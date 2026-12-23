@@ -275,6 +275,8 @@ const QUOTES = ["Show up, even on slow days.", "One finished task beats five per
 const KEY = "life_calendar_public_v1";
 const SYNC_KEY_STORAGE = "life_calendar_sync_key_v1";
 const CAL = "nguyenthuyduong9712@gmail.com";
+const PERSONAL_CAL = "nguyenthuyduong9712@gmail.com"; // Đổi thành link hoặc ID lịch Google cá nhân của bạn
+const PREPLY_CAL = ""; // Đổi thành link hoặc ID lịch Preply của bạn (nếu có)
 const TYPES = { reminder: "Reminder", task: "Task", income: "Income", expense: "Expense" };
 const PALETTES = ["forest", "ocean", "lavender", "rose", "terracotta", "mocha", "slate", "olive"];
 const $ = (s) => document.querySelector(s);
@@ -297,8 +299,8 @@ function clean(data = {}) {
     theme: data.theme === "dark" ? "dark" : "light",
     palette: PALETTES.includes(data.palette) ? data.palette : "forest",
     fxRate: Number(data.fxRate) || 26000,
-    publicCalendarUrl: data.publicCalendarUrl || CAL,
-    preplyCalendarUrl: data.preplyCalendarUrl || "",
+    publicCalendarUrl: PERSONAL_CAL || data.publicCalendarUrl || CAL,
+    preplyCalendarUrl: PREPLY_CAL || data.preplyCalendarUrl || "",
     doneEvents: { ...(data.doneEvents || {}) },
     habits: (Array.isArray(data.habits) ? data.habits : []).map((h) => ({ id: String(h.id || newId()), name: String(h.name || ""), days: { ...(h.days || {}) } })),
     apiKey: String(data.apiKey || ""),
@@ -399,8 +401,10 @@ function calendarIds(raw) {
 function calendarUrl() {
   const p = new URLSearchParams({ ctz: "Asia/Ho_Chi_Minh" });
   const add = (id, color) => { p.append("src", id); p.append("color", color); };
-  calendarIds(state.publicCalendarUrl).forEach((id) => add(id, "#2563eb"));
-  calendarIds(state.preplyCalendarUrl).forEach((id) => add(id, "#f472b6"));
+  const personalSource = PERSONAL_CAL || state.publicCalendarUrl || CAL;
+  const preplySource = PREPLY_CAL || state.preplyCalendarUrl || "";
+  calendarIds(personalSource).forEach((id) => add(id, "#2563eb"));
+  calendarIds(preplySource).forEach((id) => add(id, "#f472b6"));
   if (!p.has("src")) add(CAL, "#2563eb");
   if (window.innerWidth <= 700) p.set("mode", "AGENDA");
   return "https://calendar.google.com/calendar/embed?" + p;
@@ -541,7 +545,8 @@ entryForm.addEventListener("submit", (e) => {
 setForm.addEventListener("submit", (e) => {
   e.preventDefault(); const f = setForm.elements;
   syncKey = f.syncKey.value.trim(); localStorage.setItem(SYNC_KEY_STORAGE, syncKey);
-  state.publicCalendarUrl = f.personal.value.trim() || CAL; state.preplyCalendarUrl = f.preply.value.trim();
+  state.publicCalendarUrl = PERSONAL_CAL || f.personal.value.trim() || CAL;
+  state.preplyCalendarUrl = PREPLY_CAL || f.preply.value.trim();
   state.apiKey = f.apiKey.value.trim(); state.fxRate = Number(f.rate.value) || 26000;
   state.theme = f.theme.value; state.palette = f.palette.value || state.palette;
   save(); loadEvents(); pullCloud(true); $("#settings").close();

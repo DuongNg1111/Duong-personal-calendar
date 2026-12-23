@@ -8,32 +8,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
-/* Design tokens & theme presets */
 :root {
-  --bg: #f3f5ef;
-  --card: #ffffff;
-  --line: #dce6dc;
-  --text: #1d3027;
-  --muted: #64756a;
-  --accent: #276447;
-  --in: #237452;
-  --out: #b65c57;
-  --warn: #ad7835;
-  --task: #467b73;
+  --bg: #f3f5ef; --card: #ffffff; --line: #dce6dc; --text: #1d3027; --muted: #64756a;
+  --accent: #276447; --in: #237452; --out: #b65c57; --warn: #ad7835; --task: #467b73;
   --shadow: 0 3px 8px rgba(27, 63, 42, .035), 0 15px 34px rgba(27, 63, 42, .075);
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --bg: #151e19;
-  --card: #202d25;
-  --line: #3b5443;
-  --text: #f2f5ed;
-  --muted: #b2c2b5;
-  --accent: #88c6a0;
-  --in: #8bd2a7;
-  --out: #e7a19b;
-  --warn: #e6bd77;
-  --task: #9acac0;
+  --bg: #151e19; --card: #202d25; --line: #3b5443; --text: #f2f5ed; --muted: #b2c2b5;
+  --accent: #88c6a0; --in: #8bd2a7; --out: #e7a19b; --warn: #e6bd77; --task: #9acac0;
   --shadow: 0 4px 12px rgba(0, 0, 0, .16), 0 18px 40px rgba(0, 0, 0, .18);
   color-scheme: dark;
 }
@@ -58,209 +41,93 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { font-size: 16px; }
 body {
-  margin: 0;
-  min-height: 100dvh;
-  font-family: Inter, system-ui, -apple-system, sans-serif;
-  font-size: .9rem;
-  line-height: 1.5;
+  margin: 0; min-height: 100dvh; font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 1rem; line-height: 1.55;
   color: var(--text);
-  background:
-    radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--accent) 11%, transparent), transparent 40%),
-    radial-gradient(ellipse at 100% 6%, color-mix(in srgb, var(--warn) 8%, transparent), transparent 42%),
-    var(--bg);
+  background: radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 42%),
+    radial-gradient(ellipse at 100% 6%, color-mix(in srgb, var(--warn) 7%, transparent), transparent 44%), var(--bg);
 }
-.wrap { max-width: 1420px; margin: 0 auto; padding: clamp(14px, 2.2vw, 30px); }
-header, .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: clamp(16px, 2.4vw, 32px); }
 header {
-  justify-content: space-between;
-  margin-bottom: 18px;
-  padding: 14px 20px;
-  border-radius: 20px;
-  background: color-mix(in srgb, var(--card) 94%, transparent);
-  border: 1px solid var(--line);
-  border-bottom: 2px solid color-mix(in srgb, var(--accent) 35%, var(--line));
-  box-shadow: var(--shadow);
+  display: flex; flex-wrap: wrap; gap: 12px 16px; justify-content: space-between; align-items: center;
+  margin-bottom: 18px; padding: 14px 18px; border-radius: 18px;
+  background: color-mix(in srgb, var(--card) 94%, transparent); border: 1px solid var(--line); box-shadow: var(--shadow);
 }
-h1 { margin: 0; font-size: 1.45rem; letter-spacing: -.04em; display: flex; align-items: center; gap: 10px; }
-h1::before {
-  content: "";
-  width: 14px;
-  height: 14px;
-  border-radius: 999px;
-  background: linear-gradient(150deg, color-mix(in srgb, var(--accent) 45%, #fff), var(--accent));
-}
-h2 { margin: 0; font-size: 1.05rem; letter-spacing: -.02em; }
-button, input, select, textarea {
-  font: inherit;
-  color: var(--text);
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 9px 13px;
-}
-button, summary { cursor: pointer; font-weight: 600; }
-button:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--card)); }
-.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-.primary:hover { filter: brightness(1.06); }
-:root[data-theme="dark"] .primary { color: #142d1c; }
-.tab.on { background: var(--accent); border-color: var(--accent); color: #fff; }
-:root[data-theme="dark"] .tab.on { color: #142d1c; }
-.link { border: 0; background: none; padding: 5px 8px; color: var(--accent); font-size: .78rem; text-decoration: none; }
-.mono, .stats b, .item b, input[type="number"] { font-family: "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-.card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 18px;
-  box-shadow: var(--shadow);
-}
-#quote { margin-bottom: 14px; border-left: 5px solid var(--accent); }
-#quote small { color: var(--accent); text-transform: uppercase; letter-spacing: .12em; font-size: .7rem; font-weight: 700; }
-#quoteText { margin-top: 6px; font-size: 1.12rem; font-weight: 600; }
-
-.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
-.stats > div {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-top: 3px solid var(--accent);
-  border-radius: 18px;
-  padding: 16px 18px;
-  box-shadow: var(--shadow);
-}
-.stats > div:nth-child(2) { border-top-color: var(--in); }
-.stats > div:nth-child(3) { border-top-color: var(--out); }
-.stats > div:nth-child(4) { border-top-color: var(--task); }
-.stats span { display: block; font-size: .74rem; color: var(--muted); margin-bottom: 6px; }
-.stats b { font-size: 1.25rem; }
-
-.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
-main { display: grid; grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr); gap: 14px; align-items: start; }
-aside { display: grid; gap: 14px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+h1 { margin: 0; font-size: 1.35rem; letter-spacing: -0.02em; }
+.sync-pill { font-size: 0.78rem; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); background: var(--bg); }
+.sync-pill.ok { color: var(--in); border-color: color-mix(in srgb, var(--in) 35%, var(--line)); }
+.sync-pill.err { color: var(--out); border-color: color-mix(in srgb, var(--out) 35%, var(--line)); }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .between { justify-content: space-between; }
-.list { max-height: 320px; overflow-y: auto; }
-
-.item {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  padding: 11px 12px;
-  margin: 8px 0;
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--line);
-  border-radius: 14px;
-  background: color-mix(in srgb, var(--bg) 45%, var(--card));
+button, input, select, textarea {
+  font: inherit; font-size: 0.9rem; color: var(--text); background: var(--card);
+  border: 1px solid var(--line); border-radius: 11px; padding: 8px 12px;
 }
+button { cursor: pointer; font-weight: 500; }
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+:root[data-theme="dark"] button.primary { color: #142d1c; }
+.tab.on { background: color-mix(in srgb, var(--accent) 14%, var(--card)); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.link { border: 0; background: transparent; color: var(--accent); padding: 4px 8px; font-size: 0.84rem; text-decoration: none; }
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; box-shadow: var(--shadow); }
+#quote { margin-bottom: 14px; border-left: 4px solid var(--accent); }
+#quote small { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+#quoteText { font-size: 1.12rem; font-weight: 500; margin-top: 4px; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+.stats > div { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; box-shadow: var(--shadow); }
+.stats span { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; }
+.stats b { font-size: 1.35rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+main { display: grid; grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr); gap: 14px; align-items: start; }
+.list { max-height: 340px; overflow-y: auto; }
+.item { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; margin: 8px 0; border-radius: 12px; border: 1px solid var(--line); border-left: 3px solid var(--line); background: var(--bg); }
 .item[data-type="reminder"] { border-left-color: var(--warn); }
 .item[data-type="task"] { border-left-color: var(--task); }
 .item[data-type="income"] { border-left-color: var(--in); }
 .item[data-type="expense"] { border-left-color: var(--out); }
 .item .body { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-.item small { display: block; color: var(--muted); font-size: .74rem; }
+.item small { display: block; color: var(--muted); font-size: 0.8rem; }
 .done .title { text-decoration: line-through; color: var(--muted); }
-.in { color: var(--in); }
-.out { color: var(--out); }
-.late { color: var(--warn); font-weight: 600; }
-
-iframe { width: 100%; height: 560px; border: 1px solid var(--line); border-radius: 14px; background: #fff; margin-top: 12px; }
+.in { color: var(--in); } .out { color: var(--out); } .late { color: var(--warn); font-weight: 600; }
+iframe { width: 100%; height: 560px; border: 1px solid var(--line); border-radius: 14px; background: #fff; margin-top: 10px; }
 .habit { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .habit:last-child { border-bottom: 0; }
-.habit b { flex: 1; min-width: 110px; }
-.habit label { margin: 0; text-align: center; font-size: .72rem; color: var(--muted); }
+.habit b { flex: 1; min-width: 120px; }
+.habit label { margin: 0; text-align: center; font-size: 0.76rem; color: var(--muted); }
 .habit label input { display: block; margin: 3px auto 0; }
-
-.bar { height: 9px; border-radius: 999px; background: var(--in); min-width: 3px; }
-.bar.x { background: var(--out); }
-#report .card { margin-bottom: 14px; }
-.chart { display: flex; gap: 8px; margin-top: 12px; }
-.col { flex: 1; text-align: center; font-size: .72rem; min-width: 0; color: var(--muted); }
+.chart { display: flex; gap: 10px; margin-top: 12px; }
+.col { flex: 1; text-align: center; font-size: 0.78rem; color: var(--muted); }
 .cols { height: 150px; display: flex; gap: 4px; align-items: flex-end; justify-content: center; border-bottom: 1px solid var(--line); }
-.cols i { width: 42%; max-width: 28px; background: var(--in); border-radius: 6px 6px 0 0; }
+.cols i { width: 38%; max-width: 26px; background: var(--in); border-radius: 6px 6px 0 0; }
 .cols i.x { background: var(--out); }
-.cols i.h { background: var(--accent); }
-
-dialog {
-  width: min(500px, 94vw);
-  background: var(--card);
-  color: var(--text);
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  padding: 22px;
-  box-shadow: var(--shadow);
-  max-height: 90dvh;
-  overflow-y: auto;
-}
-dialog::backdrop { background: rgba(15, 23, 42, .45); backdrop-filter: blur(4px); }
-label { display: block; margin: 10px 0; font-size: .78rem; color: var(--muted); font-weight: 600; }
-label > input:not([type="checkbox"]), label > select, textarea { display: block; width: 100%; margin-top: 5px; font-weight: 400; }
+dialog { width: min(520px, 94vw); background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 20px; padding: 20px; box-shadow: var(--shadow); }
+dialog::backdrop { background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(4px); }
+label { display: block; margin: 10px 0; font-size: 0.85rem; color: var(--muted); }
+label > input:not([type="checkbox"]), label > select, textarea { display: block; width: 100%; margin-top: 5px; }
 .end { justify-content: flex-end; margin-top: 14px; }
-
 .palette-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
-.palette-option { display: flex; align-items: center; gap: 8px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; margin: 0; color: var(--text); }
-.palette-option:has(input:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--card)); }
+.palette-option { display: flex; align-items: center; gap: 8px; margin: 0; padding: 9px 10px; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; color: var(--text); }
 .dots { display: inline-flex; }
-.dots i { width: 14px; height: 14px; border-radius: 50%; background: var(--sw); border: 1px solid rgba(0, 0, 0, .14); margin-left: -3px; }
-.dots i:first-child { margin-left: 0; }
-
-#toast {
-  position: fixed;
-  left: 50%;
-  bottom: 20px;
-  transform: translateX(-50%);
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--accent);
-  border-radius: 14px;
-  padding: 10px 16px;
-  box-shadow: var(--shadow);
-  z-index: 50;
-}
-
+.dots i { width: 14px; height: 14px; border-radius: 50%; background: var(--sw); margin-left: -3px; border: 1px solid rgba(0,0,0,.12); }
+#toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; box-shadow: var(--shadow); z-index: 50; }
 .mobile-nav { display: none; }
 [hidden] { display: none !important; }
-
-@media (max-width: 900px) {
-  .pair, main { grid-template-columns: 1fr; }
-  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  iframe { height: 480px; }
-}
-
+@media (max-width: 900px) { .pair, main { grid-template-columns: 1fr; } .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } iframe { height: 480px; } }
 @media (max-width: 700px) {
-  body { padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
+  html { font-size: 17px; }
+  body { padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
   header .row { display: none; }
-  header { padding: 14px 16px; margin-bottom: 12px; }
-  h1 { font-size: 1.3rem; }
+  header { padding: 14px 16px; margin-bottom: 14px; }
+  h1 { font-size: 1.35rem; }
   button, input, select, textarea { min-height: 44px; font-size: 16px; }
-  .card, .stats > div { padding: 15px; border-radius: 16px; }
-  iframe { height: 430px; }
-  #toast { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); width: max-content; max-width: 92vw; }
-  .mobile-nav {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 40;
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 4px;
-    padding: 7px 8px calc(7px + env(safe-area-inset-bottom, 0px));
-    background: color-mix(in srgb, var(--card) 95%, transparent);
-    backdrop-filter: blur(14px);
-    border-top: 1px solid var(--line);
-    box-shadow: 0 -8px 24px rgba(0, 0, 0, .08);
-  }
-  .mobile-nav button {
-    min-height: 46px;
-    border: 0;
-    border-radius: 12px;
-    background: transparent;
-    color: var(--muted);
-    font-size: .72rem;
-    padding: 4px 2px;
-  }
+  .card, .stats > div { padding: 16px; border-radius: 16px; }
+  iframe { height: 450px; }
+  #toast { bottom: calc(90px + env(safe-area-inset-bottom, 0px)); width: max-content; max-width: 92vw; }
+  .mobile-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px)); background: color-mix(in srgb, var(--card) 95%, transparent); backdrop-filter: blur(14px); border-top: 1px solid var(--line); box-shadow: 0 -8px 24px rgba(0, 0, 0, .08); }
+  .mobile-nav button { min-height: 46px; border: 0; border-radius: 12px; background: transparent; color: var(--muted); font-size: 0.78rem; padding: 4px 2px; }
   .mobile-nav button.on { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
-  .mobile-nav button.fab { background: var(--accent); color: #fff; font-size: 1.15rem; font-weight: 700; }
+  .mobile-nav button.fab { background: var(--accent); color: #fff; font-size: 1.25rem; font-weight: 700; }
   :root[data-theme="dark"] .mobile-nav button.fab { color: #142d1c; }
 }
 </style>
@@ -268,21 +135,22 @@ label > input:not([type="checkbox"]), label > select, textarea { display: block;
 <body>
 <div class="wrap">
   <header>
-    <h1>Life Calendar</h1>
+    <div class="brand">
+      <h1>Life Calendar</h1>
+      <span class="sync-pill" id="syncBadge">Local only</span>
+    </div>
     <div class="row">
       <button class="tab on" data-act="tab" data-view="home">Home</button>
       <button class="tab" data-act="tab" data-view="report">Report</button>
       <button class="tab" data-act="tab" data-view="all">All items</button>
+      <button data-act="sync">Sync</button>
       <button data-act="settings">Settings</button>
       <button class="primary" data-act="new">+ Reminder / Money</button>
     </div>
   </header>
 
   <div id="home">
-    <section class="card" id="quote">
-      <small>Quote of the day</small>
-      <div id="quoteText"></div>
-    </section>
+    <section class="card" id="quote"><small>Quote of the day</small><div id="quoteText"></div></section>
     <section class="stats" id="stats"></section>
     <div class="pair">
       <section class="card" id="today">
@@ -310,10 +178,7 @@ label > input:not([type="checkbox"]), label > select, textarea { display: block;
         <section class="card" id="habits">
           <div class="row between">
             <h2>Habits</h2>
-            <form id="habitForm" class="row">
-              <input name="habit" required placeholder="New habit..." aria-label="New habit">
-              <button class="primary">Add</button>
-            </form>
+            <form id="habitForm" class="row"><input name="habit" required placeholder="New habit..." aria-label="New habit"><button class="primary">Add</button></form>
           </div>
           <div id="habitList"></div>
         </section>
@@ -321,19 +186,10 @@ label > input:not([type="checkbox"]), label > select, textarea { display: block;
     </main>
   </div>
 
-  <section class="card" id="all" hidden>
-    <h2>All items</h2>
-    <div id="list"></div>
-  </section>
-
+  <section class="card" id="all" hidden><h2>All items</h2><div id="list"></div></section>
   <div id="report" hidden>
     <section class="card row">
-      <select id="period" aria-label="Period">
-        <option value="day">Day</option>
-        <option value="week">Week</option>
-        <option value="month" selected>Month</option>
-        <option value="year">Year</option>
-      </select>
+      <select id="period" aria-label="Period"><option value="day">Day</option><option value="week">Week</option><option value="month" selected>Month</option><option value="year">Year</option></select>
       <input id="refDate" type="date" aria-label="Date">
       <b id="rangeLabel" class="mono"></b>
     </section>
@@ -356,16 +212,23 @@ label > input:not([type="checkbox"]), label > select, textarea { display: block;
     <label>Note <input name="note"></label>
     <datalist id="cats"></datalist>
     <label><input name="done" type="checkbox"> Done</label>
-    <div class="row end">
-      <button type="button" data-act="close">Cancel</button>
-      <button class="primary">Save</button>
-    </div>
+    <div class="row end"><button type="button" data-act="close">Cancel</button><button class="primary">Save</button></div>
   </form>
 </dialog>
 
 <dialog id="settings">
   <form id="setForm" method="dialog">
     <h2>Settings</h2>
+    <fieldset style="border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;">
+      <legend>2-Way Sync (PC ↔ Phone)</legend>
+      <label>Sync Key (use the same key on both devices)
+        <div class="row" style="margin-top:5px;">
+          <input name="syncKey" placeholder="e.g. duong-life-9712" style="flex:1;margin:0;">
+          <button type="button" data-act="genKey">Generate</button>
+        </div>
+      </label>
+      <small style="color:var(--muted);display:block;">Uses kvdb.io / npoint-style free key-value sync if reachable, plus auto-pull every 30s.</small>
+    </fieldset>
     <label>Personal calendar <input name="personal"></label>
     <label>Preply calendar (pink) <input name="preply"></label>
     <label>Google API key <input name="apiKey" type="password" autocomplete="off"></label>
@@ -393,10 +256,7 @@ label > input:not([type="checkbox"]), label > select, textarea { display: block;
         <span id="msg" role="status"></span>
       </div>
     </details>
-    <div class="row end">
-      <button type="button" data-act="close">Close</button>
-      <button class="primary">Save</button>
-    </div>
+    <div class="row end"><button type="button" data-act="close">Close</button><button class="primary">Save</button></div>
   </form>
 </dialog>
 
@@ -411,15 +271,9 @@ label > input:not([type="checkbox"]), label > select, textarea { display: block;
 </nav>
 
 <script>
-const QUOTES = [
-  "Show up, even on slow days.",
-  "One finished task beats five perfect plans.",
-  "A calm plan beats a busy day.",
-  "Rest is part of the work.",
-  "Keep the promise you made to yourself.",
-  "Small habits shape quiet years."
-];
+const QUOTES = ["Show up, even on slow days.", "One finished task beats five perfect plans.", "A calm plan beats a busy day.", "Rest is part of the work.", "Keep the promise you made to yourself.", "Small habits shape quiet years."];
 const KEY = "life_calendar_public_v1";
+const SYNC_KEY_STORAGE = "life_calendar_sync_key_v1";
 const CAL = "nguyenthuyduong9712@gmail.com";
 const TYPES = { reminder: "Reminder", task: "Task", income: "Income", expense: "Expense" };
 const PALETTES = ["forest", "ocean", "lavender", "rose", "terracotta", "mocha", "slate", "olive"];
@@ -432,55 +286,87 @@ const ymd = (d) => d.toLocaleDateString("en-CA");
 const parseDate = (s) => new Date(s + "T12:00:00");
 const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
 
-let editing = null, removed = null, timer = null, events = [], calNote = "", canSave = true;
+let editing = null, removed = null, timer = null, pushTimer = null, events = [], calNote = "", canSave = true;
+let syncKey = localStorage.getItem(SYNC_KEY_STORAGE) || "";
 const entryForm = $("#entryForm"), setForm = $("#setForm");
 
 function clean(data = {}) {
   const items = Array.isArray(data.items) ? data.items.filter(Boolean) : [];
   return {
+    updatedAt: Number(data.updatedAt) || 0,
     theme: data.theme === "dark" ? "dark" : "light",
     palette: PALETTES.includes(data.palette) ? data.palette : "forest",
     fxRate: Number(data.fxRate) || 26000,
     publicCalendarUrl: data.publicCalendarUrl || CAL,
     preplyCalendarUrl: data.preplyCalendarUrl || "",
     doneEvents: { ...(data.doneEvents || {}) },
-    habits: (Array.isArray(data.habits) ? data.habits : []).map((h) => ({
-      id: String(h.id || newId()),
-      name: String(h.name || ""),
-      days: { ...(h.days || {}) }
-    })),
+    habits: (Array.isArray(data.habits) ? data.habits : []).map((h) => ({ id: String(h.id || newId()), name: String(h.name || ""), days: { ...(h.days || {}) } })),
     apiKey: String(data.apiKey || ""),
     items: items.map((i) => ({
-      id: String(i.id || newId()),
-      type: TYPES[i.type] ? i.type : "task",
-      date: String(i.date || today()),
-      title: String(i.title || ""),
-      note: String(i.note || ""),
-      amount: Number(i.amount) || 0,
-      currency: i.currency === "USD" ? "USD" : "VND",
-      done: Boolean(i.done),
-      category: String(i.category || ""),
-      repeat: ["daily", "weekly", "monthly"].includes(i.repeat) ? i.repeat : "",
-      day: Number(i.day) || 0
+      id: String(i.id || newId()), type: TYPES[i.type] ? i.type : "task", date: String(i.date || today()),
+      title: String(i.title || ""), note: String(i.note || ""), amount: Number(i.amount) || 0,
+      currency: i.currency === "USD" ? "USD" : "VND", done: Boolean(i.done),
+      category: String(i.category || ""), repeat: ["daily", "weekly", "monthly"].includes(i.repeat) ? i.repeat : "", day: Number(i.day) || 0
     }))
   };
 }
 
 let state = clean({});
-try {
-  const raw = localStorage.getItem(KEY);
-  if (raw) state = clean(JSON.parse(raw));
-} catch {
-  canSave = false;
-  calNote = "Could not read saved data.";
+try { const raw = localStorage.getItem(KEY); if (raw) state = clean(JSON.parse(raw)); }
+catch { canSave = false; calNote = "Could not read saved data."; }
+
+function setSyncBadge(text, cls = "") {
+  const b = $("#syncBadge");
+  b.textContent = text;
+  b.className = "sync-pill " + cls;
+}
+
+function syncEndpoint() {
+  const safe = encodeURIComponent(syncKey.trim());
+  return `https://kvdb.io/life_cal_${safe}/state`;
+}
+
+async function pullCloud(force = false) {
+  if (!syncKey.trim()) return setSyncBadge("Local only");
+  try {
+    const res = await fetch(syncEndpoint(), { cache: "no-store" });
+    if (res.status === 404) {
+      if (state.updatedAt) await pushCloud();
+      return setSyncBadge("Sync ready", "ok");
+    }
+    if (!res.ok) throw new Error(res.status);
+    const remote = clean(await res.json());
+    if (force || remote.updatedAt > (state.updatedAt || 0)) {
+      state = remote;
+      if (canSave) localStorage.setItem(KEY, JSON.stringify(state));
+      render();
+    }
+    setSyncBadge("Synced", "ok");
+  } catch {
+    setSyncBadge("Sync offline", "err");
+  }
+}
+
+async function pushCloud() {
+  if (!syncKey.trim()) return;
+  try {
+    setSyncBadge("Syncing...");
+    const res = await fetch(syncEndpoint(), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(state)
+    });
+    if (!res.ok) throw new Error(res.status);
+    setSyncBadge("Synced", "ok");
+  } catch {
+    setSyncBadge("Sync offline", "err");
+  }
 }
 
 function roll() {
   for (let k = 0; k < state.items.length; k++) {
-    const i = state.items[k];
-    if (!i.repeat) continue;
-    const d = parseDate(i.date);
-    if (Number.isNaN(d.getTime())) continue;
+    const i = state.items[k]; if (!i.repeat) continue;
+    const d = parseDate(i.date); if (Number.isNaN(d.getTime())) continue;
     const day = i.day || d.getDate();
     let next = addDays(d, i.repeat === "weekly" ? 7 : 1);
     if (i.repeat === "monthly") {
@@ -495,24 +381,19 @@ function roll() {
 
 function save() {
   roll();
-  if (canSave) {
-    try { localStorage.setItem(KEY, JSON.stringify(state)); }
-    catch { calNote = "Could not save changes in this browser."; }
-  }
+  state.updatedAt = Date.now();
+  if (canSave) { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { calNote = "Could not save changes in this browser."; } }
   render();
+  clearTimeout(pushTimer);
+  pushTimer = setTimeout(pushCloud, 600);
 }
 
 function calendarIds(raw) {
   let text = String(raw || "").trim();
   const frame = text.match(/src=["']([^"']+)["']/i);
   if (frame) text = frame[1].replace(/&amp;/g, "&");
-  try {
-    const u = new URL(text);
-    if (!u.hostname.includes("calendar.google.com")) return [];
-    return [...u.searchParams.getAll("src"), ...u.searchParams.getAll("cid")];
-  } catch {
-    return text.includes("@") ? [text] : [];
-  }
+  try { const u = new URL(text); if (!u.hostname.includes("calendar.google.com")) return []; return [...u.searchParams.getAll("src"), ...u.searchParams.getAll("cid")]; }
+  catch { return text.includes("@") ? [text] : []; }
 }
 
 function calendarUrl() {
@@ -525,36 +406,24 @@ function calendarUrl() {
   return "https://calendar.google.com/calendar/embed?" + p;
 }
 
-const money = (n, cur) => cur === "USD"
-  ? "$" + Number(n || 0).toLocaleString("en-US", { maximumFractionDigits: 2 })
-  : Math.round(Number(n || 0)).toLocaleString("en-US") + " ₫";
+const money = (n, cur) => cur === "USD" ? "$" + Number(n || 0).toLocaleString("en-US", { maximumFractionDigits: 2 }) : Math.round(Number(n || 0)).toLocaleString("en-US") + " ₫";
 
 function rowHtml(i) {
   const late = !i.done && i.date < today();
   const sign = i.type === "income" ? "+" : "−";
   return `<div class="item ${i.done ? "done" : ""}" data-id="${esc(i.id)}" data-type="${esc(i.type)}">
     <input type="checkbox" data-act="toggle" aria-label="Mark as done" ${i.done ? "checked" : ""}>
-    <div class="body">
-      <span class="title">${esc(i.title)}</span>
+    <div class="body"><span class="title">${esc(i.title)}</span>
       <small><span class="${late ? "late" : ""}">${esc(i.date.slice(5))}</span> · ${TYPES[i.type]}${i.category ? " · " + esc(i.category) : ""}${i.note ? " · " + esc(i.note) : ""}</small>
       ${isMoney(i.type) && i.amount ? `<b class="${i.type === "income" ? "in" : "out"}">${sign}${money(i.amount, i.currency)}</b>` : ""}
-    </div>
-    <button class="link" data-act="edit">Edit</button>
-    <button class="link" data-act="delete">✕</button>
-  </div>`;
+    </div><button class="link" data-act="edit">Edit</button><button class="link" data-act="delete">✕</button></div>`;
 }
 
 function renderToday() {
   const now = today();
-  const list = [
-    ...state.items.filter((i) => !i.done && !isMoney(i.type) && i.date <= now),
-    ...events.filter((ev) => !state.doneEvents[ev.key] && ev.date <= now)
-  ].sort((a, b) => a.date.localeCompare(b.date));
+  const list = [...state.items.filter((i) => !i.done && !isMoney(i.type) && i.date <= now), ...events.filter((ev) => !state.doneEvents[ev.key] && ev.date <= now)].sort((a, b) => a.date.localeCompare(b.date));
   $("#todayCount").textContent = list.length;
-  $("#todayList").innerHTML = list.map((i) => i.key
-    ? `<div class="item"><input type="checkbox" data-act="eventDone" data-key="${esc(i.key)}"><div class="body">${esc(i.title)}<small>${esc(i.date.slice(5))} · ${esc(i.time)} · Calendar</small></div></div>`
-    : rowHtml(i)
-  ).join("") || "<p>Nothing left to do.</p>";
+  $("#todayList").innerHTML = list.map((i) => i.key ? `<div class="item"><input type="checkbox" data-act="eventDone" data-key="${esc(i.key)}"><div class="body">${esc(i.title)}<small>${esc(i.date.slice(5))} · ${esc(i.time)} · Calendar</small></div></div>` : rowHtml(i)).join("") || "<p>Nothing left to do.</p>";
   $("#calMsg").textContent = calNote;
 }
 
@@ -564,12 +433,7 @@ function renderHabits() {
     let d = new Date(), streak = 0;
     if (!h.days[ymd(d)]) d = addDays(d, -1);
     while (h.days[ymd(d)]) { streak++; d = addDays(d, -1); }
-    return `<div class="habit" data-habit="${esc(h.id)}">
-      <b>${esc(h.name)}</b>
-      ${days.map((x) => `<label>${x.slice(8)}<input type="checkbox" data-act="habitTick" data-date="${x}" ${h.days[x] ? "checked" : ""}></label>`).join("")}
-      <span class="mono">${streak}d</span>
-      <button class="link" data-act="habitDelete">✕</button>
-    </div>`;
+    return `<div class="habit" data-habit="${esc(h.id)}"><b>${esc(h.name)}</b>${days.map((x) => `<label>${x.slice(8)}<input type="checkbox" data-act="habitTick" data-date="${x}" ${h.days[x] ? "checked" : ""}></label>`).join("")}<span class="mono">${streak}d</span><button class="link" data-act="habitDelete">✕</button></div>`;
   }).join("") || "<p>Add a habit to track streaks.</p>";
 }
 
@@ -587,60 +451,36 @@ function renderReport() {
   const vnd = (i) => i.amount * (i.currency === "USD" ? state.fxRate : 1);
   const within = ([a, b]) => state.items.filter((i) => i.date >= a && i.date < b);
   const total = (list, type) => list.filter((i) => i.type === type).reduce((n, i) => n + vnd(i), 0);
-  const [from, to] = range(0);
-  const list = within([from, to]);
+  const [from, to] = range(0), list = within([from, to]);
   const income = total(list, "income"), expense = total(list, "expense");
   $("#rangeLabel").textContent = `${from} → ${ymd(addDays(parseDate(to), -1))}`;
-  const bars = [-5, -4, -3, -2, -1, 0].map((n) => {
-    const r = range(n), l = within(r);
-    return { label: r[0].slice(5), in: total(l, "income"), out: total(l, "expense") };
-  });
+  const bars = [-5, -4, -3, -2, -1, 0].map((n) => { const r = range(n), l = within(r); return { label: r[0].slice(5), in: total(l, "income"), out: total(l, "expense") }; });
   const max = Math.max(1, ...bars.flatMap((b) => [b.in, b.out]));
-  $("#reportBody").innerHTML = `
-    <section class="card"><h2>Summary</h2><p>Income <b class="in">${money(income)}</b> · Expense <b class="out">${money(expense)}</b> · Balance <b>${money(income - expense)}</b></p></section>
-    <section class="card"><h2>Last 6 periods</h2><div class="chart">${bars.map((b) => `<div class="col"><div class="cols"><i style="height:${b.in / max * 100}%"></i><i class="x" style="height:${b.out / max * 100}%"></i></div>${esc(b.label)}</div>`).join("")}</div></section>
-  `;
+  $("#reportBody").innerHTML = `<section class="card"><h2>Summary</h2><p>Income <b class="in">${money(income)}</b> · Expense <b class="out">${money(expense)}</b> · Balance <b>${money(income - expense)}</b></p></section><section class="card"><h2>Last 6 periods</h2><div class="chart">${bars.map((b) => `<div class="col"><div class="cols"><i style="height:${b.in / max * 100}%"></i><i class="x" style="height:${b.out / max * 100}%"></i></div>${esc(b.label)}</div>`).join("")}</div></section>`;
 }
 
 function render() {
   document.documentElement.dataset.theme = state.theme;
   document.documentElement.dataset.palette = state.palette;
-  const now = today();
-  const month = state.items.filter((i) => i.date.startsWith(now.slice(0, 7)));
+  const now = today(), month = state.items.filter((i) => i.date.startsWith(now.slice(0, 7)));
   const sum = (t) => month.filter((i) => i.type === t).reduce((a, i) => a + i.amount * (i.currency === "USD" ? state.fxRate : 1), 0);
   const income = sum("income"), expense = sum("expense");
-  $("#stats").innerHTML = [
-    ["Balance (month)", money(income - expense), income < expense ? "out" : ""],
-    ["Income (month)", money(income), "in"],
-    ["Expense (month)", money(expense), "out"],
-    ["Open Reminders", state.items.filter((i) => !i.done && i.type === "reminder").length, ""]
-  ].map(([l, v, c]) => `<div><span>${l}</span><b class="${c}">${v}</b></div>`).join("");
-
+  $("#stats").innerHTML = [["Balance (month)", money(income - expense), income < expense ? "out" : ""], ["Income (month)", money(income), "in"], ["Expense (month)", money(expense), "out"], ["Open Reminders", state.items.filter((i) => !i.done && i.type === "reminder").length, ""]].map(([l, v, c]) => `<div><span>${l}</span><b class="${c}">${v}</b></div>`).join("");
   const all = [...state.items].sort((a, b) => b.date.localeCompare(a.date));
   $("#list").innerHTML = all.map(rowHtml).join("") || "<p>No items yet.</p>";
-  const done = all.filter((i) => i.done);
-  const doneEv = Object.entries(state.doneEvents);
+  const done = all.filter((i) => i.done), doneEv = Object.entries(state.doneEvents);
   $("#doneCount").textContent = done.length + doneEv.length;
-  $("#doneList").innerHTML = done.map((i) => `<div class="item done" data-id="${esc(i.id)}"><div class="body"><span class="title">${esc(i.title)}</span></div><button class="link" data-act="toggle">Undo</button></div>`).join("")
-    + doneEv.map(([k, ev]) => `<div class="item done"><div class="body"><span class="title">${esc(ev.title)}</span></div><button class="link" data-act="eventUndo" data-key="${esc(k)}">Undo</button></div>`).join("")
-    || "<p>No completed items yet.</p>";
-
+  $("#doneList").innerHTML = done.map((i) => `<div class="item done" data-id="${esc(i.id)}"><div class="body"><span class="title">${esc(i.title)}</span></div><button class="link" data-act="toggle">Undo</button></div>`).join("") + doneEv.map(([k, ev]) => `<div class="item done"><div class="body"><span class="title">${esc(ev.title)}</span></div><button class="link" data-act="eventUndo" data-key="${esc(k)}">Undo</button></div>`).join("") || "<p>No completed items yet.</p>";
   $("#quoteText").textContent = QUOTES[Math.floor(Date.parse(now) / 86400000) % QUOTES.length];
   $("#cats").innerHTML = [...new Set(["Food", "Home", "Transport", "Teaching", "Shopping", "Health", ...state.items.map((i) => i.category).filter(Boolean)])].map((c) => `<option value="${esc(c)}">`).join("");
-  const url = calendarUrl();
-  if ($("#cal").dataset.url !== url) $("#cal").src = $("#cal").dataset.url = url;
+  const url = calendarUrl(); if ($("#cal").dataset.url !== url) $("#cal").src = $("#cal").dataset.url = url;
   $("#external").href = url;
-  renderToday();
-  renderHabits();
-  renderReport();
+  renderToday(); renderHabits(); renderReport();
 }
 
 async function loadEvents() {
   events = [];
-  if (!state.apiKey) {
-    calNote = "Add a Google API key in Settings to list calendar events in Today.";
-    return renderToday();
-  }
+  if (!state.apiKey) { calNote = "Add a Google API key in Settings to list calendar events in Today."; return renderToday(); }
   const from = new Date(); from.setDate(from.getDate() - 7); from.setHours(0, 0, 0, 0);
   const to = new Date(); to.setDate(to.getDate() + 1); to.setHours(23, 59, 59, 999);
   const q = new URLSearchParams({ key: state.apiKey, singleEvents: true, orderBy: "startTime", maxResults: 250, timeMin: from.toISOString(), timeMax: to.toISOString() });
@@ -649,12 +489,7 @@ async function loadEvents() {
     const r = await fetch(`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(id)}/events?${q}`);
     if (!r.ok) throw new Error(r.status);
     const data = await r.json();
-    return (data.items || []).filter((ev) => ev.status !== "cancelled").map((ev) => ({
-      key: id + "|" + ev.id,
-      title: ev.summary || "(No title)",
-      date: ev.start?.date || new Date(ev.start?.dateTime).toLocaleDateString("en-CA"),
-      time: ev.start?.dateTime ? new Date(ev.start.dateTime).toTimeString().slice(0, 5) : "All day"
-    }));
+    return (data.items || []).filter((ev) => ev.status !== "cancelled").map((ev) => ({ key: id + "|" + ev.id, title: ev.summary || "(No title)", date: ev.start?.date || new Date(ev.start?.dateTime).toLocaleDateString("en-CA"), time: ev.start?.dateTime ? new Date(ev.start.dateTime).toTimeString().slice(0, 5) : "All day" }));
   }));
   events = res.flatMap((r) => r.value || []);
   calNote = res.some((r) => r.status === "rejected") ? "Some calendars could not be loaded." : "Calendar synced.";
@@ -662,161 +497,62 @@ async function loadEvents() {
 }
 
 function openEntry(item = null) {
-  editing = item ? item.id : null;
-  entryForm.reset();
+  editing = item ? item.id : null; entryForm.reset();
   $("#entryHead").textContent = item ? "Edit Item" : "Add Reminder / Money";
   const data = item || { type: "reminder", date: today(), currency: "VND" };
-  for (const [k, v] of Object.entries(data)) {
-    const field = entryForm.elements[k];
-    if (!field) continue;
-    if (k === "done") field.checked = Boolean(v);
-    else field.value = v || "";
-  }
-  $("#money").hidden = !isMoney(data.type);
-  $("#entry").showModal();
+  for (const [k, v] of Object.entries(data)) { const field = entryForm.elements[k]; if (!field) continue; if (k === "done") field.checked = Boolean(v); else field.value = v || ""; }
+  $("#money").hidden = !isMoney(data.type); $("#entry").showModal();
 }
 
 const actions = {
   new: () => openEntry(),
-  tab: (_, el) => {
-    const view = el.dataset.view;
-    $("#home").hidden = view !== "home";
-    $("#report").hidden = view !== "report";
-    $("#all").hidden = view !== "all";
-    document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("on", b.dataset.view === view));
-  },
+  sync: () => pullCloud(true),
+  genKey: () => { setForm.elements.syncKey.value = "life-" + Math.random().toString(36).slice(2, 8) + "-" + Date.now().toString(36).slice(-4); },
+  tab: (_, el) => { const view = el.dataset.view; $("#home").hidden = view !== "home"; $("#report").hidden = view !== "report"; $("#all").hidden = view !== "all"; document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("on", b.dataset.view === view)); },
   toggle: (item) => { if (item) { item.done = !item.done; save(); } },
   edit: (item) => item && openEntry(item),
-  delete: (item) => {
-    if (!item) return;
-    removed = item;
-    state.items = state.items.filter((i) => i !== item);
-    save();
-    $("#toast").hidden = false;
-    clearTimeout(timer);
-    timer = setTimeout(() => { $("#toast").hidden = true; }, 6000);
-  },
+  delete: (item) => { if (!item) return; removed = item; state.items = state.items.filter((i) => i !== item); save(); $("#toast").hidden = false; clearTimeout(timer); timer = setTimeout(() => { $("#toast").hidden = true; }, 6000); },
   undo: () => { if (removed) state.items.push(removed); removed = null; $("#toast").hidden = true; save(); },
-  habitTick: (_, el) => {
-    const h = state.habits.find((x) => x.id === el.closest("[data-habit]").dataset.habit);
-    if (!h) return;
-    if (el.checked) h.days[el.dataset.date] = true;
-    else delete h.days[el.dataset.date];
-    save();
-  },
-  habitDelete: (_, el) => {
-    state.habits = state.habits.filter((h) => h.id !== el.closest("[data-habit]").dataset.habit);
-    save();
-  },
-  eventDone: (_, el) => {
-    const ev = events.find((x) => x.key === el.dataset.key);
-    if (ev) state.doneEvents[ev.key] = { title: ev.title, date: ev.date };
-    save();
-  },
+  habitTick: (_, el) => { const h = state.habits.find((x) => x.id === el.closest("[data-habit]").dataset.habit); if (!h) return; if (el.checked) h.days[el.dataset.date] = true; else delete h.days[el.dataset.date]; save(); },
+  habitDelete: (_, el) => { state.habits = state.habits.filter((h) => h.id !== el.closest("[data-habit]").dataset.habit); save(); },
+  eventDone: (_, el) => { const ev = events.find((x) => x.key === el.dataset.key); if (ev) state.doneEvents[ev.key] = { title: ev.title, date: ev.date }; save(); },
   eventUndo: (_, el) => { delete state.doneEvents[el.dataset.key]; save(); },
   close: (_, el) => el.closest("dialog").close(),
   reload: () => { $("#cal").src = calendarUrl(); loadEvents(); },
   settings: () => {
     const f = setForm.elements;
-    f.personal.value = state.publicCalendarUrl;
-    f.preply.value = state.preplyCalendarUrl;
-    f.apiKey.value = state.apiKey;
-    f.rate.value = state.fxRate;
-    f.theme.value = state.theme;
-    f.palette.value = state.palette;
-    $("#backup").value = JSON.stringify(state, null, 2);
-    $("#msg").textContent = "";
-    $("#settings").showModal();
+    f.syncKey.value = syncKey; f.personal.value = state.publicCalendarUrl; f.preply.value = state.preplyCalendarUrl;
+    f.apiKey.value = state.apiKey; f.rate.value = state.fxRate; f.theme.value = state.theme; f.palette.value = state.palette;
+    $("#backup").value = JSON.stringify(state, null, 2); $("#msg").textContent = ""; $("#settings").showModal();
   },
-  copy: () => {
-    try { $("#backup").select(); document.execCommand("copy"); $("#msg").textContent = "Copied."; }
-    catch { $("#msg").textContent = "Copy manually."; }
-  },
-  restore: () => {
-    try {
-      const data = JSON.parse($("#backup").value);
-      if (!Array.isArray(data.items)) throw new Error();
-      state = clean(data);
-      canSave = true;
-      save();
-      loadEvents();
-      $("#settings").close();
-    } catch {
-      $("#msg").textContent = "Invalid JSON backup.";
-    }
-  }
+  copy: () => { try { $("#backup").select(); document.execCommand("copy"); $("#msg").textContent = "Copied."; } catch { $("#msg").textContent = "Copy manually."; } },
+  restore: () => { try { const data = JSON.parse($("#backup").value); if (!Array.isArray(data.items)) throw new Error(); state = clean(data); canSave = true; save(); loadEvents(); $("#settings").close(); } catch { $("#msg").textContent = "Invalid JSON backup."; } }
 };
 
-document.querySelectorAll('select[name="type"]').forEach((s) => {
-  s.innerHTML = Object.entries(TYPES).map(([v, t]) => `<option value="${v}">${t}</option>`).join("");
-});
+document.querySelectorAll('select[name="type"]').forEach((s) => { s.innerHTML = Object.entries(TYPES).map(([v, t]) => `<option value="${v}">${t}</option>`).join(""); });
 entryForm.elements.type.addEventListener("change", (e) => { $("#money").hidden = !isMoney(e.target.value); });
-document.addEventListener("click", (e) => {
-  const el = e.target.closest("[data-act]");
-  if (!el) return;
-  const id = el.closest("[data-id]")?.dataset.id;
-  actions[el.dataset.act]?.(state.items.find((i) => i.id === id), el);
-});
+document.addEventListener("click", (e) => { const el = e.target.closest("[data-act]"); if (!el) return; const id = el.closest("[data-id]")?.dataset.id; actions[el.dataset.act]?.(state.items.find((i) => i.id === id), el); });
 entryForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const f = entryForm.elements;
-  const title = f.title.value.trim();
-  if (!title) return;
-  const item = {
-    id: editing || newId(),
-    title,
-    type: f.type.value,
-    date: f.date.value || today(),
-    amount: isMoney(f.type.value) ? Number(f.amount.value) || 0 : 0,
-    currency: f.currency.value,
-    category: f.category.value.trim(),
-    repeat: f.repeat.value,
-    note: f.note.value.trim(),
-    done: f.done.checked
-  };
-  const idx = state.items.findIndex((i) => i.id === item.id);
-  if (idx < 0) state.items.push(item); else state.items[idx] = item;
-  save();
-  $("#entry").close();
+  e.preventDefault(); const f = entryForm.elements, title = f.title.value.trim(); if (!title) return;
+  const item = { id: editing || newId(), title, type: f.type.value, date: f.date.value || today(), amount: isMoney(f.type.value) ? Number(f.amount.value) || 0 : 0, currency: f.currency.value, category: f.category.value.trim(), repeat: f.repeat.value, note: f.note.value.trim(), done: f.done.checked };
+  const idx = state.items.findIndex((i) => i.id === item.id); if (idx < 0) state.items.push(item); else state.items[idx] = item;
+  save(); $("#entry").close();
 });
 setForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const f = setForm.elements;
-  state.publicCalendarUrl = f.personal.value.trim() || CAL;
-  state.preplyCalendarUrl = f.preply.value.trim();
-  state.apiKey = f.apiKey.value.trim();
-  state.fxRate = Number(f.rate.value) || 26000;
-  state.theme = f.theme.value;
-  state.palette = f.palette.value || state.palette;
-  save();
-  loadEvents();
-  $("#settings").close();
+  e.preventDefault(); const f = setForm.elements;
+  syncKey = f.syncKey.value.trim(); localStorage.setItem(SYNC_KEY_STORAGE, syncKey);
+  state.publicCalendarUrl = f.personal.value.trim() || CAL; state.preplyCalendarUrl = f.preply.value.trim();
+  state.apiKey = f.apiKey.value.trim(); state.fxRate = Number(f.rate.value) || 26000;
+  state.theme = f.theme.value; state.palette = f.palette.value || state.palette;
+  save(); loadEvents(); pullCloud(true); $("#settings").close();
 });
-setForm.addEventListener("change", (e) => {
-  if (e.target.name === "palette" || e.target.name === "theme") {
-    document.documentElement.dataset.palette = setForm.elements.palette.value;
-    document.documentElement.dataset.theme = setForm.elements.theme.value;
-  }
-});
-$("#settings").addEventListener("close", () => {
-  document.documentElement.dataset.palette = state.palette;
-  document.documentElement.dataset.theme = state.theme;
-});
-$("#habitForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const name = e.target.elements.habit.value.trim();
-  if (!name) return;
-  state.habits.push({ id: newId(), name, days: {} });
-  e.target.reset();
-  save();
-});
-$("#refDate").value = today();
-$("#period").addEventListener("change", renderReport);
-$("#refDate").addEventListener("change", renderReport);
+setForm.addEventListener("change", (e) => { if (e.target.name === "palette" || e.target.name === "theme") { document.documentElement.dataset.palette = setForm.elements.palette.value; document.documentElement.dataset.theme = setForm.elements.theme.value; } });
+$("#settings").addEventListener("close", () => { document.documentElement.dataset.palette = state.palette; document.documentElement.dataset.theme = state.theme; });
+$("#habitForm").addEventListener("submit", (e) => { e.preventDefault(); const name = e.target.elements.habit.value.trim(); if (!name) return; state.habits.push({ id: newId(), name, days: {} }); e.target.reset(); save(); });
+$("#refDate").value = today(); $("#period").addEventListener("change", renderReport); $("#refDate").addEventListener("change", renderReport);
 
-roll();
-render();
-loadEvents();
+roll(); render(); loadEvents(); pullCloud();
+setInterval(() => { if (document.visibilityState === "visible") pullCloud(); }, 30000);
 </script>
 </body>
 </html>
